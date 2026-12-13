@@ -20,7 +20,7 @@ Location: Erdős and Graham (1980), section 9, printed page 82, first full parag
 
 Claudia Spiro posed the question in 1977. Erdős and Graham recorded it in 1980. Eric Li proved graph and frontier characterizations. Elie Szczupak reported finite computational verification. The Formal Conjectures Authors encoded the open statement in Lean.
 
-Previous manuscript commit: `521b55bcfe5c58428c13c5ceecd4e4a68acc9135`
+Previous manuscript commit: `14e86bab32af602e8f95d7b863161065fd7ae8c3`
 
 ## 中文题名
 
@@ -37,6 +37,14 @@ Previous manuscript commit: `521b55bcfe5c58428c13c5ceecd4e4a68acc9135`
 ## 中文来源说明
 
 Claudia Spiro 提问，见 Paul Erdős 与 Ronald L. Graham 的《组合数论中若干新旧问题与结果》（1980 年）第 9 节印本第 82 页。书末参考文献注明来源为 1977 年的私人通信。
+
+## Mathematical value
+
+A proof or disproof would determine whether, for every pair of positive starting integers, the two orbits eventually meet and then share a tail.
+
+## 中文价值说明
+
+证明或否证这个命题，可以确定任取两个正整数作为起点时，每步加上正约数个数所得的两条轨道是否终会相交，并从会合点起沿相同的序列继续。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
