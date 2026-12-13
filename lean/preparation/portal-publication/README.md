@@ -19,3 +19,29 @@ The portal freezes the statement below and registers the exact [Lean target](../
 ## Definitions and assumptions
 
     The starting values $m$ and $n$ are positive integers. The step counts $i$ and $j$ may differ.
+
+## Source attribution
+
+Authors: Claudia Spiro
+
+Location: Erdős and Graham (1980), section 9, printed page 82, first full paragraph.
+
+Claudia Spiro posed the question in 1977. Erdős and Graham recorded it in 1980. Eric Li proved graph and frontier characterizations. Elie Szczupak reported finite computational verification. The Formal Conjectures Authors encoded the open statement in Lean.
+
+Previous manuscript commit: `521b55bcfe5c58428c13c5ceecd4e4a68acc9135`
+
+## 中文题名
+
+逐步加上约数个数的轨道是否必相交（Erdős 第 414 题）
+
+## 中文题面
+
+设 $d(x)$ 为 $x$ 的正约数个数，令 $h(x)=x+d(x)$。用 $h^{\circ k}(x)$ 表示从 $x$ 出发连续应用 $h$ 共 $k$ 次所得的值。任取两个起点 $m$ 和 $n$，它们的轨道是否终会到达同一个值？也就是说，是否总存在正整数 $i$ 和 $j$，使得 $h^{\circ i}(m)=h^{\circ j}(n)$？
+
+## 中文假设
+
+起点 $m$ 和 $n$ 都是正整数。两条轨道的迭代次数 $i$ 和 $j$ 可以不同。
+
+## 中文来源说明
+
+Claudia Spiro 提问，见 Paul Erdős 与 Ronald L. Graham 的《组合数论中若干新旧问题与结果》（1980 年）第 9 节印本第 82 页。书末参考文献注明来源为 1977 年的私人通信。
