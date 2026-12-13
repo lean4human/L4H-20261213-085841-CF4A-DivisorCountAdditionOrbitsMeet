@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d(x)$ be the number of positive divisors of $x$ and set $h(x)=x+d(x)$.",
+      "id": "divisor-update",
+      "lean_fragment": "let h : ℕ → ℕ := fun x => x + x.divisors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "起点 $m$ 和 $n$ 都是正整数。",
+      "id": "positive-starts",
+      "lean_fragment": "∀ m n : ℕ, 0 < m → 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "用 $h^{\\circ k}(x)$ 表示从 $x$ 出发连续应用 $h$ 共 $k$ 次所得的值。",
+      "id": "function-iteration",
+      "lean_fragment": "Nat.iterate h i m = Nat.iterate h j n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The step counts $i$ and $j$ may differ.",
+      "id": "independent-steps",
+      "lean_fragment": "∃ i j : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "任取两个起点 $m$ 和 $n$，它们的轨道是否终会到达同一个值？也就是说，是否总存在正整数 $i$ 和 $j$，使得 $h^{\\circ i}(m)=h^{\\circ j}(n)$？",
+      "id": "pairwise-coalescence",
+      "lean_fragment": "∀ m n : ℕ, 0 < m → 0 < n → ∃ i j : ℕ, Nat.iterate h i m = Nat.iterate h j n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2fed260c27200f85ac70f41d4b7410a10fadcc8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the two starting values and the two step counts independent. A proof would establish coalescence for every pair of positive starts. A disproof would establish that some pair stays disjoint at every pair of step counts.",
+      "credit": "Claudia Spiro posed the question in 1977, and Paul Erdős and Ronald L. Graham recorded it in 1980. Eric Li proved equivalent characterizations using the divisor graph and crossing frontiers. Elie Szczupak reported coalescence for starts strictly below ten quadrillion, extending an earlier computation by P. White and Claude. The Formal Conjectures Authors formalized the open question in Lean.",
+      "motivation": "Starting from a positive integer, repeatedly add the number of its positive divisors. The question asks whether any two such sequences eventually meet and then follow the same tail.",
+      "statement": "Let $d(x)$ be the number of positive divisors of $x$ and set $h(x)=x+d(x)$. Write $h^{\\circ k}(x)$ for the result of applying $h$ exactly $k$ times to $x$. Must any two starting values $m$ and $n$ eventually reach a common value? In other words, do there always exist positive integers $i$ and $j$ such that $h^{\\circ i}(m)=h^{\\circ j}(n)$?",
+      "title": "Do all orbits merge when each step adds the divisor count (Erdős Problem 414)?"
+    },
+    "zh": {
+      "contribution": "Lean 目标允许两个起点和各自的迭代步数独立选取。证明将说明任意一对正整数起点的轨道都会相交。否证将说明存在一对正整数起点，无论各自走多少步都不会相交。",
+      "credit": "Claudia Spiro 于一九七七年提出这个问题，Paul Erdős 和 Ronald L. Graham 于一九八〇年把它收入书中。Eric Li 证明了基于约数图和跨越前沿的等价判据。Elie Szczupak 把 P. White 和 Claude 的计算验证推广到所有小于一亿亿的正整数起点。Formal Conjectures 的作者用 Lean 表达了这个开放问题。",
+      "motivation": "从任意正整数出发，每一步都加上当前数的正约数个数。问题是任取两个起点，得到的序列是否总会相交，并从相交处继续沿同一条轨道前进。",
+      "statement": "设 $d(x)$ 为 $x$ 的正约数个数，令 $h(x)=x+d(x)$。用 $h^{\\circ k}(x)$ 表示从 $x$ 出发连续应用 $h$ 共 $k$ 次所得的值。任取两个起点 $m$ 和 $n$，它们的轨道是否终会到达同一个值？也就是说，是否总存在正整数 $i$ 和 $j$，使得 $h^{\\circ i}(m)=h^{\\circ j}(n)$？",
+      "title": "逐步加上约数个数的轨道是否必相交（Erdős 第 414 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085841-CF4A-DivisorCountAdditionOrbitsMeet",
+  "review_scope": {
+    "boundary_cases": "排除零起点，因而 Mathlib 对零的约数集合约定不进入轨道。相同起点可各走一步。一和二从第二步与第一步分别到达四，体现见证步数可以不同。",
+    "correspondence": {
+      "conclusion": "每一对起点各有一个有限步数，两次迭代所得的自然数相等。会合后对相等值应用同一更新函数，即可得到公共尾段。",
+      "correspondence": "原文从第一步编号。正步数见证可直接取为 Lean 自然数见证。反过来，若 Lean 给出两次迭代相等，两侧再各应用一次同一函数即可得到两个严格正的步数。两个表述及其否定分别等价。",
+      "definitions": "书中 d 与索引中 τ 均计数正约数。对正自然数，Mathlib 的 Nat.divisors 枚举从一到该数且整除它的自然数，card 给出所需基数。Nat.iterate 使用同一更新函数反复复合。",
+      "hypotheses": "两种语言的假设都把两个起点限制在正整数。Lean 用两个严格正性前提表达该范围，允许相等的起点，也允许来自不同大小或奇偶性的起点。",
+      "reviewer": "site-review-4ZEsfyNKjYbZZuf3-1hW8jhYFU4cu7lR2d4TZg8nfUw",
+      "scope": "固定目标覆盖任意正整数起点的完整相交问题。该条目的解答方向为闭合命题的证明或其否定的证明。原书另列的交替加减循环问题与 OEIS 另列的奇偶变化问题各有自己的命题。",
+      "source_statement": "Erdős 与 Graham 一九八〇年专著第九节印本第八十二页首个完整段落提出逐次加约数个数所得的序列是否实质上只有一条。E414 索引将其明确为任取两个起点都存在一次会合。"
+    },
+    "dependencies": "目标由 Mathlib 的自然数、约数有限集与迭代构成。与固定 Formal Conjectures 第三十九行比对语义。上游声明的证明占位、后续论文的条件判据及有限计算都不进入目标。",
+    "domains": "状态为自然数，起点为正自然数。每步至少加一，因为正整数有约数一，故全部后继仍在原书的正整数定义域。步数为有限自然数，两个步数可各自选取。",
+    "nonvacuity": "正整数起点包括一和二，正性前提可满足。目标仍对任意一对起点提出实际会合条件。若有反例，必须给出一对正起点并排除所有有限步数组合的相等。",
+    "preparer": "site-publication-c2fed260c27200f85ac70f41d4b7410a10fadcc8",
+    "reviewer": "site-review-4ZEsfyNKjYbZZuf3-1hW8jhYFU4cu7lR2d4TZg8nfUw",
+    "source_sha256": "5421d0ac1a49f13974a34d92d6c1dbbc7c1e877d04ea600056b857f032117948",
+    "target_digest": "07b3b09db15a9ffe8d3175034850ac7489cfa0510406cd8b58a93c24325dabe3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claudia Spiro"
+    ],
+    "locator": "Erdős and Graham (1980), section 9, printed page 82, first full paragraph.",
+    "path": "README.md",
+    "prior_credit": "Claudia Spiro posed the question in 1977. Erdős and Graham recorded it in 1980. Eric Li proved graph and frontier characterizations. Elie Szczupak reported finite computational verification. The Formal Conjectures Authors encoded the open statement in Lean.",
+    "revision": "c2fed260c27200f85ac70f41d4b7410a10fadcc8",
+    "sha256": "5421d0ac1a49f13974a34d92d6c1dbbc7c1e877d04ea600056b857f032117948"
+  },
+  "source_digest": "5421d0ac1a49f13974a34d92d6c1dbbc7c1e877d04ea600056b857f032117948",
+  "sources": {
+    "README.md": {
+      "sha256": "5421d0ac1a49f13974a34d92d6c1dbbc7c1e877d04ea600056b857f032117948"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h : ℕ → ℕ := fun x => x + x.divisors.card\n∀ m n : ℕ, 0 < m → 0 < n → ∃ i j : ℕ, Nat.iterate h i m = Nat.iterate h j n\n)\n",
+    "state": "preparing",
+    "target_digest": "07b3b09db15a9ffe8d3175034850ac7489cfa0510406cd8b58a93c24325dabe3"
+  },
+  "target_id": "proposition"
+}
