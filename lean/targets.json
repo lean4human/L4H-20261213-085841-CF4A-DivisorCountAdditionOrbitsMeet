@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "07b3b09db15a9ffe8d3175034850ac7489cfa0510406cd8b58a93c24325dabe3",
       "source": {
-        "revision": "14e86bab32af602e8f95d7b863161065fd7ae8c3",
+        "revision": "c2fed260c27200f85ac70f41d4b7410a10fadcc8",
         "path": "README.md",
-        "sha256": "a113270b331fe8077a77d71e21336552da2c9f2721432ae19f8db233f89b333e",
+        "sha256": "5421d0ac1a49f13974a34d92d6c1dbbc7c1e877d04ea600056b857f032117948",
         "authors": [
           "Claudia Spiro"
         ],
@@ -28,12 +28,12 @@
         "en": {
           "statement": "Let $d(x)$ be the number of positive divisors of $x$ and set $h(x)=x+d(x)$. Write $h^{\\circ k}(x)$ for the result of applying $h$ exactly $k$ times to $x$. Must any two starting values $m$ and $n$ eventually reach a common value? In other words, do there always exist positive integers $i$ and $j$ such that $h^{\\circ i}(m)=h^{\\circ j}(n)$?",
           "title": "Do all orbits merge when each step adds the divisor count (Erdős Problem 414)?",
-          "value": "A proof or a disproof would determine whether all positive integer orbits of this divisor-count update eventually share a common tail."
+          "value": "A proof or disproof would determine whether, for every pair of positive starting integers, the two orbits eventually meet and then share a tail."
         },
         "zh": {
           "statement": "设 $d(x)$ 为 $x$ 的正约数个数，令 $h(x)=x+d(x)$。用 $h^{\\circ k}(x)$ 表示从 $x$ 出发连续应用 $h$ 共 $k$ 次所得的值。任取两个起点 $m$ 和 $n$，它们的轨道是否终会到达同一个值？也就是说，是否总存在正整数 $i$ 和 $j$，使得 $h^{\\circ i}(m)=h^{\\circ j}(n)$？",
           "title": "逐步加上约数个数的轨道是否必相交（Erdős 第 414 题）",
-          "value": "证明或否证这个命题，可以确定从任意正整数出发、每步加上约数个数的轨道是否最终共享同一个尾部。"
+          "value": "证明或否证这个命题，可以确定任取两个正整数作为起点时，每步加上正约数个数所得的两条轨道是否终会相交，并从会合点起沿相同的序列继续。"
         }
       }
     }
